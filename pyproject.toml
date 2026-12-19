@@ -9,6 +9,42 @@ authors = [
 requires-python = ">=3.15"
 dependencies = []
 
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "ruff>=0.17.8",
+]
+
 [build-system]
 requires = ["uv_build>=0.13.17,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+force-exclude = true
+
+[tool.ruff.lint]
+extend-select = [
+    "E",       # pycodestyle
+    "F",       # Pyflakes
+    "UP",      # pyupgrade
+    "B",       # flake8-bugbear
+    "SIM",     # flake8-simplify
+    "I",       # Import sorting
+    "COM818",  # Accidental tuples from trailing commas
+    "INP001",  # Missing __init__.py
+]
+ignore = ["E501"]  # Let the formatter handle line wrapping.
+
+[tool.mypy]
+python_version = "3.15"
+files = ["src"]
+exclude_gitignore = true
+strict = true
+warn_unreachable = true
+enable_error_code = [
+    "ignore-without-code",
+    "possibly-undefined",
+    "redundant-expr",
+    "truthy-bool",
+]
