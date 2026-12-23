@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pre-commit-hooks:
+    name: Pre-commit hooks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install and setup
+        uses: ./.github/actions/install-and-setup
+
+      - name: Run pre-commit hooks
+        run: uv run --locked pre-commit run --all-files
+        env:
+          SKIP: ruff-check,ruff-format-check,mypy
+
+  code-check:
+    name: Code check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install and setup
+        uses: ./.github/actions/install-and-setup
+
+      - name: Run code checks
+        run: just check-ci
