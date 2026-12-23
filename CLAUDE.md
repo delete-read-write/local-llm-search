@@ -19,7 +19,17 @@ just typecheck  # mypy only
 
 Check a single file: `uv run --locked ruff check <path>` or `uv run --locked mypy <path>`.
 
-Pre-commit hooks run ruff check, ruff format --check and mypy without changing files. Enable them once per clone with `uv run --locked pre-commit install`.
+## Pre-commit hooks
+
+Hooks run on `git commit` and only check files, they never change them: Ruff, mypy, basic file checks (TOML and YAML syntax, large files, merge conflicts, private keys), `pyproject.toml` validation and typos.
+
+```sh
+uv run --locked pre-commit install          # enable the hooks, once per clone
+uv run --locked pre-commit run --all-files  # run all hooks manually
+```
+
+- If a hook fails, fix the cause (`just fix` helps with Ruff errors) and commit again. Do not skip hooks with `--no-verify`.
+- Keep new hooks check-only unless the user asks otherwise.
 
 ## Dependencies
 
