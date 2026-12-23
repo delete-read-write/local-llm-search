@@ -12,15 +12,19 @@ setup:
 [group('Code Checks')]
 check: lint format-check typecheck
 
+# Run all checks with GitHub annotations for Ruff
+[group('Code Checks')]
+check-ci: (lint "--output-format=github") (format-check "--output-format=github") typecheck
+
 # Check for lint errors
 [group('Code Checks')]
-lint:
-    {{ruff}} check .
+lint *args:
+    {{ruff}} check . {{args}}
 
 # Check formatting
 [group('Code Checks')]
-format-check:
-    {{ruff}} format --check .
+format-check *args:
+    {{ruff}} format --check . {{args}}
 
 # Check types
 [group('Code Checks')]
